@@ -1,0 +1,18 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: jarvis-homeassistant
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ${HA_CONFIG_DIR:-./infra/docker/homeassistant/config}:/config
+
+  # Placeholders pour futurs services Jarvis (non activés dans ce squelette)
+  # jarvis-orchestrator:
+  #   build: ../../src/Jarvis.Orchestrator
+  #   env_file: ../../.env
+  #   depends_on:
+  #     homeassistant:
+  #       condition: service_started

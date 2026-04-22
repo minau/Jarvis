@@ -1,0 +1,14 @@
+# Configuration Home Assistant (scope domotique uniquement)
+default_config:
+
+homeassistant:
+  name: Jarvis Home
+  unit_system: metric
+  time_zone: UTC
+
+# NOTE ARCHI:
+# - Home Assistant ne gère pas STT/TTS de Jarvis
+# - Les interactions voix passent par Jarvis.AudioGateway et Jarvis.TtsGateway
+
+automation: !include automations.yaml
+script: !include scripts.yaml
